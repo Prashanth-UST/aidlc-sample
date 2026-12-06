@@ -42,6 +42,12 @@ class LendingTests(unittest.TestCase):
         with self.assertRaises(LendingError):
             self.lib.borrow("nobody", "b1", today=self.today)
 
+    def test_overdue_loans_after_due_date(self):
+        self.lib.borrow("m1", "b1", today=self.today)
+        due = self.today + timedelta(days=LOAN_PERIOD_DAYS)
+        self.assertEqual(self.lib.overdue_loans(today=due), [])
+        self.assertEqual(self.lib.overdue_loans(today=due + timedelta(days=1)), ["b1"])
+
 
 if __name__ == "__main__":
     unittest.main()

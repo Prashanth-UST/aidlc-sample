@@ -42,3 +42,7 @@ class Library:
         if book_id not in self.loans:
             raise LendingError(f"Book {book_id} is not on loan")
         del self.loans[book_id]
+
+    def overdue_loans(self, today=None):
+        today = today or date.today()
+        return [b for b, loan in self.loans.items() if loan["due"] < today]
