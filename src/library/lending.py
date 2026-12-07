@@ -46,3 +46,9 @@ class Library:
     def overdue_loans(self, today=None):
         today = today or date.today()
         return [b for b, loan in self.loans.items() if loan["due"] < today]
+
+    def try_borrow(self, member_id, book_id):
+        try:
+            return self.borrow(member_id, book_id)
+        except Exception:
+            pass
