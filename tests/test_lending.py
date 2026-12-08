@@ -48,6 +48,13 @@ class LendingTests(unittest.TestCase):
         self.assertEqual(self.lib.overdue_loans(today=due), [])
         self.assertEqual(self.lib.overdue_loans(today=due + timedelta(days=1)), ["b1"])
 
+    def test_try_borrow_raises_loan_limit(self):
+        for b in ["b1", "b2", "b3"]:
+            self.lib.borrow("m1", b, today=self.today)
+        self.lib.add_book("b5")
+        with self.assertRaises(LendingError):
+            self.lib.try_borrow("m1", "b5")
+
 
 if __name__ == "__main__":
     unittest.main()
