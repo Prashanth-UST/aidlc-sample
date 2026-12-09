@@ -12,3 +12,6 @@
 ## When reviewing
 - Point out any missing test for a new public method.
 - Flag any change that bypasses the loan limit or the one-loan-per-book rule.
+
+## Feature workflow
+Every new feature or change follows this order: planner, then implementer, then reviewer. Do not start implementation without a planner-approved task that has a T-number and an R-number.
